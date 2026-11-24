@@ -11,15 +11,8 @@ body {
 
 body {
   font-family: system-ui, sans-serif;
-  background-color:hsla(0,100%,50%,1);
-  background-image:
-  radial-gradient(at 40% 20%, hsla(28,100%,74%,1) 0px, transparent 50%),
-  radial-gradient(at 80% 0%, hsla(189,100%,56%,1) 0px, transparent 50%),
-  radial-gradient(at 0% 50%, hsla(355,100%,93%,1) 0px, transparent 50%),
-  radial-gradient(at 80% 50%, hsla(340,100%,76%,1) 0px, transparent 50%),
-  radial-gradient(at 0% 100%, hsla(22,100%,77%,1) 0px, transparent 50%),
-  radial-gradient(at 80% 100%, hsla(242,100%,70%,1) 0px, transparent 50%),
-  radial-gradient(at 0% 0%, hsla(343,100%,76%,1) 0px, transparent 50%);
+  color: #e2e2e2;
+  background-color: #292929;
 }
 
 :not(dialog) {
@@ -27,20 +20,184 @@ body {
 }
 
 main {
-  inline-size: min(40rem, 96%);
+  inline-size: min(75rem, 90%);
   margin-inline: auto;
-  margin-block: 2rem;
+  margin-block: 2rem 4rem;
 
-  & > * + * {
-    margin-block-start: 1.5em;
+}
+
+h1 {
+  margin-bottom: 0.5em;
+}
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  
+  
+}
+
+/* fremhevet filmkveld */
+
+.featured-event {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  color: #292929;
+  border: 4px solid #e2e2e2;
+  background-color: #e2e2e2;
+  border-radius: 8px;
+}
+
+.featured-event>img {
+  min-block-size: 22rem;
+  object-fit: cover;
+  border-radius: 8px 0 0 8px;
+}
+
+.featured-event_content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+
+.featured-event_content h2 {
+  font-size: clamp(1.75rem, 2vw, 2.75rem);
+}
+
+.button-link {
+  padding: 0.75rem 1rem;
+  color: #e2e2e2;
+  background-color: #24241f;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.button-link:hover {
+  background-color: #45453d;
+}
+
+/* artikler og anmeldelser */
+
+.content-section {
+  margin-block-start: 3rem;
+}
+
+.content-section>h2 {
+  margin-block-end: 1rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 2px solid #e2e2e2;
+  font-size: 1.75rem;
+}
+
+.review-list,
+.article-list {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.review-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.article-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.review-card>img {
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.review-card h3 {
+  margin-block: 0.75rem 0.5rem;
+  font-size: 1.25rem;
+}
+
+
+.article-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  block-size: 100%;
+  border-radius: 8px;
+
+}
+
+.article-card>img {
+  block-size: 100%;
+  min-block-size: 15rem;
+  object-fit: cover;
+  border-radius: 8px 0 0 8px;
+}
+
+.article-card_content {
+  align-self: center;
+  padding: 1.25rem;
+  border-top: 1px  solid #e2e2e2;
+  border-right: 1px  solid #e2e2e2;
+  border-bottom: 1px  solid #e2e2e2;
+  block-size: 100%;
+  border-radius: 8px 8px 0 0;
+}
+
+.article-card h3 {
+  font-size: 1.5rem;
+}
+
+.article-card p {
+  margin-block-start: 0.75rem;
+}
+
+
+
+
+
+
+
+/* responsivt */
+
+@media (max-width: 880px) {
+  .article-list {
+    grid-template-columns: 1fr;
   }
 }
 
-code {
-  font-family: system-monospace, monospace;
-  font-size: 0.9em;
-  color: cyan;
-  background-color: rgb(0 0 0 / 90%);
-  display: inline-block;
-  padding: 0.1em 0.5em;
+@media (max-width: 640px) {
+
+  .featured-event,
+  .review-list {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-event>img {
+    block-size: auto;
+    min-block-size: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .featured-event_content {
+    padding: 1.5rem;
+  }
 }
