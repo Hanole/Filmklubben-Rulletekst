@@ -21,7 +21,6 @@ export default async function HomePage() {
 
   return (
     <main>
-      <h1>Filmklubben Rulletekst</h1>
 
       {featuredEvent && typeof featuredEvent === "object" ? (
         <section className="featured-event">
@@ -38,6 +37,7 @@ export default async function HomePage() {
             />
           ) : null}
           <div className="featured-event_content">
+            <p className="eyebrow">Neste filmkveld</p>
             <h2>{featuredEvent.title}</h2>
             <p>{featuredEvent.location}</p>
             <Link className="button-link" href={`/filmkvelder/${featuredEvent.slug}`}>

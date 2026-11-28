@@ -52,6 +52,53 @@ img {
   
 }
 
+/* header og footer */
+
+.site-header, .site-footer {
+  inline-size: min(75rem, 90%);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header {
+  padding-block: 1.25rem;
+  border-block-end: 2px solid #e2e2e2;
+}
+
+.site-header_logo {
+  font-size: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer {
+  padding-block: 1.5rem 2rem;
+  border-block-start: 2px solid #e2e2e2;
+  font-size: 0.875rem;
+}
+
+.site-footer_logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-header_tagline {
+  margin-inline-end: auto;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+
 /* fremhevet filmkveld */
 
 .featured-event {
@@ -78,6 +125,13 @@ img {
   padding: 2rem;
 }
 
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
 .featured-event_content h2 {
   font-size: clamp(1.75rem, 2vw, 2.75rem);
