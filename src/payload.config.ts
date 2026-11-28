@@ -8,6 +8,11 @@ import { migrations } from "./migrations";
 
 import { Users } from './collections/Users';
 import { Media } from './collections/Media';
+import { Articles } from './collections/Articles';
+import { Reviews } from './collections/Reviews';
+import { Events } from './collections/Events';
+import { Registrations } from './collections/Registrations';
+import { Home } from './globals/Home';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -21,7 +26,11 @@ const dirname = path.dirname(filename);
 
 const collections: CollectionConfig[] = [
   Users,
-  Media
+  Media,
+  Articles,
+  Reviews,
+  Events,
+  Registrations,
 ];
 
 /**
@@ -47,6 +56,7 @@ export default buildConfig({
   },
   blocks,
   collections,
+  globals: [Home],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

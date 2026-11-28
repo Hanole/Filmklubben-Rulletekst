@@ -1,10 +1,145 @@
+import { getPayload } from "payload";
+import config from "@payload-config";
+import Image from "next/image";
+import Link from "next/link";
+
 export default async function HomePage() {
+  const payload = await getPayload({ config });
+
+  const home = await payload.findGlobal({
+    slug: "home",
+    depth: 2,
+    overrideAccess: false,
+  });
+
+  const featuredEvent = home.featuredEvent;
+
+  const mainImage =
+    featuredEvent && typeof featuredEvent === "object"
+      ? featuredEvent.mainImage
+      : null;
+
   return (
     <main>
-      <h1>Velkommen til Payload CMS!</h1>
-      <p>
-        Rediger <code>@/src/app/(frontend)/page.tsx</code> for å gjøre om på denne siden!
-      </p>
+
+      {featuredEvent && typeof featuredEvent === "object" ? (
+        <section className="featured-event">
+          {mainImage &&
+          typeof mainImage === "object" &&
+          mainImage.url &&
+          mainImage.width &&
+          mainImage.height ? (
+            <Image
+              src={mainImage.url}
+              alt={mainImage.alt}
+              width={mainImage.width}
+              height={mainImage.height}
+            />
+          ) : null}
+          <div className="featured-event_content">
+            <p className="eyebrow">Neste filmkveld</p>
+            <h2>{featuredEvent.title}</h2>
+            <p>{featuredEvent.location}</p>
+            <Link className="button-link" href={`/filmkvelder/${featuredEvent.slug}`}>
+              Les mer om filmkvelden
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <p>Ingen filmkvelder for tiden...</p>
+      )}
+
+      {home.layout?.map((block) => {
+        if (block.blockType === "selectedReviews") {
+          return (
+            <section className="content-section" key={block.id}>
+              <h2>{block.heading}</h2>
+              <ul className="review-list">
+                {block.reviews.map((review) => {
+                  if (typeof review !== "object" || review === null) {
+                    return null;
+                  }
+                  const image = review.mainImage;
+
+                  return (
+                    <li key={review.id}>
+                      <article className="review-card">
+                        {image &&
+                        image !== null &&
+                        typeof image === "object" &&
+                        image.url &&
+                        image.width &&
+                        image.height ? (
+                          <Image
+                            src={image.url}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                          />
+                        ) : null}
+                        <h3>
+                          <Link href={`/anmeldelser/${review.slug}`}>
+                            {review.title}
+                          </Link>
+                        </h3>
+
+                        <p>{review.filmTitle}</p>
+                        <p>Terningkast: {review.rating}/6</p>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        }
+
+        if (block.blockType === "selectedArticles") {
+          return (
+            <section className="content-section" key={block.id}>
+              <h2>{block.heading}</h2>
+              <ul className="article-list">
+                {block.articles.map((article) => {
+                  if (typeof article !== "object" || article === null) {
+                    return null;
+                  }
+
+                  const image = article.mainImage;
+                  return (
+                    <li key={article.id}>
+                      <article className="article-card">
+                        {image &&
+                        image !== null &&
+                        typeof image === "object" &&
+                        image.url &&
+                        image.width &&
+                        image.height ? (
+                          <Image
+                            src={image.url}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                          />
+                        ) : null}
+                        <div className="article-card_content">
+                          <h3>
+                            <Link href={`/artikler/${article.slug}`}>
+                              {article.title}
+                            </Link>
+                          </h3>
+                          {article.subtitle ? <p>{article.subtitle}</p> : null}
+                        </div>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        }
+
+        return null;
+      })}
     </main>
-  )
+  );
 }
