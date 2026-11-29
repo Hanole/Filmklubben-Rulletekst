@@ -29,6 +29,7 @@ main {
 h1 {
   margin-bottom: 0.5em;
 }
+
 h2,
 h3 {
   font-weight: 600;
@@ -48,13 +49,14 @@ img {
   display: block;
   max-inline-size: 100%;
   block-size: auto;
-  
-  
+
+
 }
 
 /* header og footer */
 
-.site-header, .site-footer {
+.site-header,
+.site-footer {
   inline-size: min(75rem, 90%);
   margin-inline: auto;
   display: flex;
@@ -208,9 +210,9 @@ img {
 .article-card_content {
   align-self: center;
   padding: 1.25rem;
-  border-top: 1px  solid #e2e2e2;
-  border-right: 1px  solid #e2e2e2;
-  border-bottom: 1px  solid #e2e2e2;
+  border-top: 1px solid #e2e2e2;
+  border-right: 1px solid #e2e2e2;
+  border-bottom: 1px solid #e2e2e2;
   block-size: 100%;
   border-radius: 0 8px 8px 0;
 }
@@ -225,9 +227,137 @@ img {
 
 
 
+/* enestående anmeldelseside */
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  text-decoration: none;
+}
 
+.back-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
 
+.review-page_header {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.review-page_header .eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.review-page_header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.review-page_teaser {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.review-page_byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-page_author {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.review-page_date {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.review-page_avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-page_image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+}
+
+.review-page_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.fact-box {
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.fact-box_title {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fact-box_rating {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.fact-box_label,
+.fact-box dt {
+  font-size: 0.65rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.fact-box_value {
+  font-size: 1.3rem;
+}
+
+.fact-box_row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fact-box_row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fact-box dd {
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 800px) {
+  .review-page_layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .fact-box {
+    order: -1;
+  }
+}
 
 /* responsivt */
 
@@ -248,7 +378,7 @@ img {
     block-size: auto;
     min-block-size: 0;
     aspect-ratio: 16 / 9;
-    border-radius: 0 8px 8px 0;
+    border-radius: 8px 8px 0 0;
   }
 
   .featured-event_content {
