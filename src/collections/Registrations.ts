@@ -64,7 +64,7 @@ export const Registrations: CollectionConfig = {
                         errors: [
                             {
                                 path: 'email',
-                                message: 'Denne e-postadressen er allererde påmeldt',
+                                message: 'Denne e-postadressen er allererde påmeldt denne filmkvelden',
                             },
                         ],
                     })

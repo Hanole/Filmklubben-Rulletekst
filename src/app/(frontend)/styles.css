@@ -151,6 +151,130 @@ img {
   background-color: #45453d;
 }
 
+
+/* filmkveld */
+
+.event-page {
+  display: grid;
+  gap: 1.5rem
+}
+
+.event-page_header h1 {
+  font-size: 3rem;
+  line-height: 1.05;
+}
+
+.event-page_image {
+  inline-size: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.event-page_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 3rem;
+  align-items: start;
+}
+
+.event-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem;
+  margin-block-start: 0.75rem;
+}
+
+.event-info > div {
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.event-info dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.event-info dd {
+  margin-block-start: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.event-page_about {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 2px solid #e2e2e2;
+}
+
+.event-page_about h2 {
+  margin-block-end: 1rem;
+  font-size: 1.75rem;
+}
+.event-page_about p {
+  max-inline-size: 65ch;
+}
+
+.event-page_about p + p {
+  margin-block-start: 1em;
+}
+
+.registration-box {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e2e2;
+  border-radius: 0 0 8px 8px;
+}
+
+.registration-box h2 {
+  font-size: 1.75rem;
+}
+
+.registration-box_event {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.registration-form {
+  display: grid;
+  gap: 1rem;
+}
+
+
+
+.registration-form label {
+  display:grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.registration-form input {
+  padding: 0.75rem;
+  color: inherit;
+  font: inherit;
+  background-color: transparent;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+}
+
+.registration-form .button-link {
+  justify-self: stretch;
+  font: inherit;
+  border: 1px solid #e2e2e2;
+  cursor: pointer;
+}
+
+.registration-form .button-link:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.registration-form_message--error {
+  font-weight: 700;
+}
+
 /* artikler og anmeldelser */
 
 .content-section {
@@ -387,6 +511,10 @@ img {
   .article-list {
     grid-template-columns: 1fr;
   }
+  .event-page_layout {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
 }
 
 @media (max-width: 640px) {
