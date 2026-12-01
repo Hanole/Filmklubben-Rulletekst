@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import Image from "next/image";
 import Link from "next/link";
+import { Dice } from "@/components/Dice";
 
 export default async function HomePage() {
   const payload = await getPayload({ config });
@@ -21,7 +22,6 @@ export default async function HomePage() {
 
   return (
     <main>
-
       {featuredEvent && typeof featuredEvent === "object" ? (
         <section className="featured-event">
           {mainImage &&
@@ -40,7 +40,10 @@ export default async function HomePage() {
             <p className="eyebrow">Neste filmkveld</p>
             <h2>{featuredEvent.title}</h2>
             <p>{featuredEvent.location}</p>
-            <Link className="button-link" href={`/filmkvelder/${featuredEvent.slug}`}>
+            <Link
+              className="button-link"
+              href={`/filmkvelder/${featuredEvent.slug}`}
+            >
               Les mer om filmkvelden
             </Link>
           </div>
@@ -77,14 +80,18 @@ export default async function HomePage() {
                             height={image.height}
                           />
                         ) : null}
-                        <h3>
-                          <Link href={`/anmeldelser/${review.slug}`}>
-                            {review.title}
-                          </Link>
-                        </h3>
-
-                        <p>{review.filmTitle}</p>
-                        <p>Terningkast: {review.rating}/6</p>
+                        <div className="review-card_header">
+                          <h3>
+                            <Link href={`/anmeldelser/${review.slug}`}>
+                              {review.title}
+                            </Link>
+                          </h3>
+                          <div className="review-card_rating">
+                            <Dice value={Number(review.rating)} size={24} />
+                          </div>
+                        </div>
+                        <p className="review-card_film">{review.filmTitle}</p>
+                        <p className="review-card_teaser">{review.teaser}</p>
                       </article>
                     </li>
                   );
