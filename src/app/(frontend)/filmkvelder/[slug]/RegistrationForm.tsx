@@ -22,6 +22,10 @@ export function RegistrationForm({ eventId }: { eventId: number }) {
         E-post
         <input type="email" name="email" required autoComplete="email" />
       </label>
+      <label>
+        Alder
+        <input type="number" name="age" required min={1} max={100} />
+      </label>
 
       <button className="button-link" type="submit" disabled={pending}>
         {pending ? "Melder på..." : "Meld meg på"}

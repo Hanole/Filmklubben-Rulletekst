@@ -97,6 +97,13 @@ export const Registrations: CollectionConfig = {
             }
         },
         {
+            name: 'age',
+            label: 'Alder',
+            type: 'number',
+            min: 1,
+            max: 100,
+        },
+        {
             name: 'event',
             label: 'Filmkveld',
             type: 'relationship',
