@@ -164,6 +164,11 @@ img {
   line-height: 1.05;
 }
 
+.event-page_teaser {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
 .event-page_image {
   inline-size: 100%;
   aspect-ratio: 16 / 7;

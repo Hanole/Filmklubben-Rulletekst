@@ -53,6 +53,9 @@ export default async function EventPage({ params }: Props) {
         <header className="event-page_header">
           <p className="eyebrow">Filmkveld</p>
           <h1>{event.title}</h1>
+          {event.teaser ? (
+            <p className="event-page_teaser">{event.teaser}</p>
+          ) : null}
         </header>
 
         {image &&
@@ -87,6 +90,16 @@ export default async function EventPage({ params }: Props) {
                   <dt>Sted</dt>
                   <dd>{event.location}</dd>
                 </div>
+                {event.ageLimit ? (
+                  <div>
+                    <dt>Aldersgrense</dt>
+                    <dd>
+                      {event.ageLimit === "0"
+                        ? "Tillatt for alle"
+                        : `${event.ageLimit} år`}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </section>
 
@@ -102,7 +115,6 @@ export default async function EventPage({ params }: Props) {
             <p className="registration-box_event">{event.title}</p>
             <RegistrationForm eventId={event.id} />
           </aside>
-
         </div>
       </article>
     </main>

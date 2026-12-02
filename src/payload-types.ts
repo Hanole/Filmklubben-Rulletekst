@@ -266,6 +266,11 @@ export interface Event {
   title: string;
   startsAt: string;
   location: string;
+  /**
+   * Kort setning som visses under tittelen
+   */
+  teaser?: string | null;
+  ageLimit: '0' | '6' | '9' | '12' | '15' | '18';
   mainImage?: (number | null) | Media;
   /**
    * bruk små bokstaver og bindestrek, for eksempel: dune-part-2-er-sinnsykt-bra
@@ -298,6 +303,7 @@ export interface Registration {
   id: number;
   name: string;
   email: string;
+  age?: number | null;
   event: number | Event;
   updatedAt: string;
   createdAt: string;
@@ -485,6 +491,8 @@ export interface EventsSelect<T extends boolean = true> {
   title?: T;
   startsAt?: T;
   location?: T;
+  teaser?: T;
+  ageLimit?: T;
   mainImage?: T;
   slug?: T;
   content?: T;
@@ -499,6 +507,7 @@ export interface EventsSelect<T extends boolean = true> {
 export interface RegistrationsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
+  age?: T;
   event?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -11,7 +11,7 @@ export default async function ReviewsPage() {
     collection: "reviews",
     depth: 1,
     limit: 50,
-    sort: "-createdAt",
+    sort: "-publishedAt",
     overrideAccess: false,
   });
 
