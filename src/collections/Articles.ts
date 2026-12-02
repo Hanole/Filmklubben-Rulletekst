@@ -62,6 +62,15 @@ export const Articles: CollectionConfig = {
             }
         },
         {
+            name: 'publishedAt',
+            type: 'date',
+            label: 'Publiseringsdato',
+            defaultValue: () => new Date().toISOString(),
+            admin: {
+                date: { pickerAppearance: 'dayOnly', displayFormat: 'd. MMM yyyy' },
+            }
+        },
+        {
             name: 'content',
             label: 'Artikkelinnhold',
             type: 'richText',
