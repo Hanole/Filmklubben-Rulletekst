@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import Image from "next/image";
 import Link from "next/link";
+import { Dice } from "@/components/Dice";
 
 export default async function ReviewsPage() {
   const payload = await getPayload({ config });
@@ -39,13 +40,22 @@ export default async function ReviewsPage() {
                       height={image.height}
                     />
                   ) : null}
-                  <h3>
-                    <Link href={`/anmeldelser/${review.slug}`}>
-                      {review.title}
-                    </Link>
-                  </h3>
-                  <p>{review.filmTitle}</p>
-                  <p>Terningkast: {review.rating}/6</p>
+                  <div className="review-card_header">
+                    <h3>
+                      <Link href={`/anmeldelser/${review.slug}`}>
+                        {review.title}
+                      </Link>
+                    </h3>
+                    <div
+                      className="review-card_rating"
+                      role="img"
+                      aria-label={`Terningkast ${review.rating} av 6`}
+                    >
+                      <Dice value={Number(review.rating)} size={32} />
+                    </div>
+                  </div>
+                  <p className="review-card_film">{review.filmTitle}</p>
+                  <p className="review-card_teaser">{review.teaser}</p>
                 </article>
               </li>
             );

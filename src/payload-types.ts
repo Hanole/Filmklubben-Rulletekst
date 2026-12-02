@@ -218,6 +218,20 @@ export interface Review {
   title: string;
   filmTitle: string;
   rating: '1' | '2' | '3' | '4' | '5' | '6';
+  /**
+   * Kort setning om hva anmelderen mener
+   */
+  teaser: string;
+  director: string;
+  runtime: number;
+  ageLimit: '0' | '6' | '9' | '12' | '15' | '18';
+  cast?:
+    | {
+        actor: string;
+        id?: string | null;
+      }[]
+    | null;
+  publishedAt: string;
   mainImage?: (number | null) | Media;
   author?: (number | null) | User;
   /**
@@ -444,6 +458,17 @@ export interface ReviewsSelect<T extends boolean = true> {
   title?: T;
   filmTitle?: T;
   rating?: T;
+  teaser?: T;
+  director?: T;
+  runtime?: T;
+  ageLimit?: T;
+  cast?:
+    | T
+    | {
+        actor?: T;
+        id?: T;
+      };
+  publishedAt?: T;
   mainImage?: T;
   author?: T;
   slug?: T;
