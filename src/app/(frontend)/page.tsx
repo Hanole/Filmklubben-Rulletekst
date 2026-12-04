@@ -3,6 +3,8 @@ import config from "@payload-config";
 import Image from "next/image";
 import Link from "next/link";
 import { Dice } from "@/components/Dice";
+import { EventBanner } from "@/components/EventBanner";
+import { EventCard } from "@/components/EventCard";
 
 export default async function HomePage() {
   const payload = await getPayload({ config });
@@ -13,48 +15,41 @@ export default async function HomePage() {
     overrideAccess: false,
   });
 
-  const featuredEvent = home.featuredEvent;
-
-  const mainImage =
-    featuredEvent && typeof featuredEvent === "object"
-      ? featuredEvent.mainImage
-      : null;
-
   return (
     <main>
-      {featuredEvent && typeof featuredEvent === "object" ? (
-        <section className="featured-event">
-          {mainImage &&
-          typeof mainImage === "object" &&
-          mainImage.url &&
-          mainImage.width &&
-          mainImage.height ? (
-            <Image
-              src={mainImage.url}
-              alt={mainImage.alt}
-              width={mainImage.width}
-              height={mainImage.height}
-            />
-          ) : null}
-          <div className="featured-event_content">
-            <p className="eyebrow">Neste filmkveld</p>
-            <h2>{featuredEvent.title}</h2>
-            <p>{featuredEvent.location}</p>
-            <Link
-              className="button-link"
-              href={`/filmkvelder/${featuredEvent.slug}`}
-            >
-              Les mer om filmkvelden
-            </Link>
-          </div>
-        </section>
-      ) : (
-        <p>Ingen filmkvelder for tiden...</p>
-      )}
-
-
-
       {home.layout?.map((block) => {
+
+        // fremhevet filmkveld
+        if (block.blockType === "featuredEvent") {
+          if (typeof block.event !== "object" || block.event === null) {
+            return null;
+          }
+          return <EventBanner key={block.id} event={block.event} />;
+        }
+
+
+        // utvalgte filmkvelder
+        if (block.blockType === "selectedEvents") {
+          return (
+            <section className="content-section" key={block.id}>
+              <div className="content-section_header">
+                <h2>{block.heading}</h2>
+              </div>
+              <ul className="event-list">
+                {block.events.map((event) => {
+                  if (typeof event !== "object" || event === null) {
+                    return null;
+                  }
+                  return (
+                    <li key={event.id}>
+                      <EventCard event={event} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        }
 
         // Anmeldelser
         if (block.blockType === "selectedReviews") {
@@ -112,7 +107,6 @@ export default async function HomePage() {
           );
         }
 
-
         // Artikler
         if (block.blockType === "selectedArticles") {
           return (
@@ -167,6 +161,9 @@ export default async function HomePage() {
 
         return null;
       })}
+      {!home.layout?.length ? (
+        <p>Ingenting er lagt til på forsiden ennå...</p>
+      ) : null}
     </main>
   );
 }
