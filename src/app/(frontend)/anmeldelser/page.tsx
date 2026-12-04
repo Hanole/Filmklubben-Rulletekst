@@ -17,6 +17,11 @@ export default async function ReviewsPage() {
 
   return (
     <main>
+      <nav className="page-links">
+        <Link className="back-link" href="/">
+          Tilbake til forsiden
+        </Link>
+      </nav>
       <h1>Anmeldelser</h1>
 
       {result.docs.length > 0 ? (
