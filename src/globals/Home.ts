@@ -9,19 +9,51 @@ export const Home: GlobalConfig = {
     },
     fields: [
         {
-            name: 'featuredEvent',
-            label: 'Fremhevet filmkveld',
-            type: 'relationship',
-            relationTo: 'events',
-            admin: {
-                description: 'Velg filmkvelden som skal fremheves øverst på forsiden',
-            },
-        },
-        {
             name: 'layout',
             label: 'Innholdsblokker',
             type: 'blocks',
             blocks: [
+                {
+                    slug: 'featuredEvent',
+                    labels: {
+                        singular: 'Fremhevet filmkveld',
+                        plural: 'Fremhevet filmkvelder',
+                    },
+                    fields: [
+                        {
+                            name: 'event',
+                            label: 'Velg filmkveld',
+                            type: 'relationship',
+                            relationTo: 'events',
+                            required: true,
+                        },
+                    ],
+                },
+                {
+                    slug: 'selectedEvents',
+                    labels: {
+                        singular: 'Filmkveldblokk',
+                        plural: 'Filmkveldblokker',
+                    },
+                    fields: [
+                        {
+                            name: 'heading',
+                            label: 'Overskrift',
+                            type: 'text',
+                            required: true,
+                        },
+                        {
+                            name: 'events',
+                            label: 'Velg filmkvelder (maks tre)',
+                            type: 'relationship',
+                            relationTo: 'events',
+                            hasMany: true,
+                            required: true,
+                            minRows: 1,
+                            maxRows: 3,
+                        }
+                    ]
+                },
                 {
                     slug: 'selectedReviews',
                     labels: {
@@ -66,9 +98,9 @@ export const Home: GlobalConfig = {
                             hasMany: true,
                             required: true,
                         },
-                    ]
-                }
-            ]
-        }
-    ]
+                    ],
+                },
+            ],
+        },
+    ],
 }

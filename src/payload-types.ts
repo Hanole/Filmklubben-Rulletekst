@@ -560,12 +560,21 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Home {
   id: number;
-  /**
-   * Velg filmkvelden som skal fremheves øverst på forsiden
-   */
-  featuredEvent?: (number | null) | Event;
   layout?:
     | (
+        | {
+            event: number | Event;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featuredEvent';
+          }
+        | {
+            heading: string;
+            events: (number | Event)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'selectedEvents';
+          }
         | {
             heading: string;
             reviews: (number | Review)[];
@@ -590,10 +599,24 @@ export interface Home {
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
-  featuredEvent?: T;
   layout?:
     | T
     | {
+        featuredEvent?:
+          | T
+          | {
+              event?: T;
+              id?: T;
+              blockName?: T;
+            };
+        selectedEvents?:
+          | T
+          | {
+              heading?: T;
+              events?: T;
+              id?: T;
+              blockName?: T;
+            };
         selectedReviews?:
           | T
           | {
