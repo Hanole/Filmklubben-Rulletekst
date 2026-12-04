@@ -1,10 +1,10 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { Dice } from "@/components/Dice";
 import Link from "next/link";
+import { MediaImage } from "@/components/MediaImage";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -32,8 +32,6 @@ export default async function ReviewPage({ params }: Props) {
     notFound();
   }
 
-  const image = review.mainImage;
-
   const authorRef = review.author;
   const authorId =
     authorRef && typeof authorRef === "object" ? authorRef.id : authorRef;
@@ -55,11 +53,6 @@ export default async function ReviewPage({ params }: Props) {
   });
   const rating = Number(review.rating);
 
-  const avatar =
-    author?.profileImage && typeof author.profileImage === "object"
-      ? author.profileImage
-      : null;
-
   return (
     <main>
       <article className="review-page">
@@ -78,15 +71,12 @@ export default async function ReviewPage({ params }: Props) {
           <p className="review-page_teaser">{review.teaser}</p>
         </header>
         <div className="review-page_byline">
-          {avatar?.url ? (
-            <Image
-              className="review-page_avatar"
-              src={avatar.url}
-              alt={avatar.alt ?? ""}
-              width={40}
-              height={40}
-            />
-          ) : null}
+          <MediaImage
+            className="article-page_avatar"
+            media={author?.profileImage}
+            width={40}
+            height={40}
+          />
           <div>
             {author?.name ? (
               <p className="review-page_author">Av {author.name}</p>
@@ -96,20 +86,7 @@ export default async function ReviewPage({ params }: Props) {
           </div>
         </div>
 
-        {image &&
-        image !== null &&
-        typeof image === "object" &&
-        image.url &&
-        image.width &&
-        image.height ? (
-          <Image
-            className="review-page_image"
-            src={image.url}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-          />
-        ) : null}
+        <MediaImage className="review-page_image" media={review.mainImage} />
 
         <div className="review-page_layout">
           <section className="review-page_content">

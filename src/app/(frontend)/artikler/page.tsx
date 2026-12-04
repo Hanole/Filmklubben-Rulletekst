@@ -1,8 +1,10 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import Image from "next/image";
+import { MediaImage } from "@/components/MediaImage";
 import Link from "next/link";
 import { Pagination } from "@/components/Pagination";
+
+export const metadata = { title: "Artikler" };
 
 const PAGE_SIZE = 4;
 
@@ -37,24 +39,11 @@ export default async function ArticlesPage({ searchParams }: Props) {
         <>
           <ul className="article-list">
             {result.docs.map((article) => {
-              const image = article.mainImage;
 
               return (
                 <li key={article.id}>
                   <article className="article-card">
-                    {image &&
-                    image !== null &&
-                    typeof image === "object" &&
-                    image.url &&
-                    image.width &&
-                    image.height ? (
-                      <Image
-                        src={image.url}
-                        alt={image.alt}
-                        width={image.width}
-                        height={image.height}
-                      />
-                    ) : null}
+                    <MediaImage media={article.mainImage} />
                     <div className="article-card_content">
                       <h3>
                         <Link href={`/artikler/${article.slug}`}>

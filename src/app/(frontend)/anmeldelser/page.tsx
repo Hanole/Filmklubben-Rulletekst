@@ -1,9 +1,11 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import Image from "next/image";
+import { MediaImage } from "@/components/MediaImage";
 import Link from "next/link";
 import { Dice } from "@/components/Dice";
 import { Pagination } from "@/components/Pagination";
+
+export const metadata = { title: "Anmeldelser" };
 
 const PAGE_SIZE = 6;
 
@@ -38,24 +40,10 @@ export default async function ReviewsPage({ searchParams }: Props) {
         <>
           <ul className="review-list">
             {result.docs.map((review) => {
-              const image = review.mainImage;
-
               return (
                 <li key={review.id}>
                   <article className="review-card">
-                    {image &&
-                    image !== null &&
-                    typeof image === "object" &&
-                    image.url &&
-                    image.width &&
-                    image.height ? (
-                      <Image
-                        src={image.url}
-                        alt={image.alt}
-                        width={image.width}
-                        height={image.height}
-                      />
-                    ) : null}
+                    <MediaImage media={review.mainImage} />
                     <div className="review-card_header">
                       <h3>
                         <Link href={`/anmeldelser/${review.slug}`}>

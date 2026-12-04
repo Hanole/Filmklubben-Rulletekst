@@ -1,6 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import Image from "next/image";
+import { MediaImage } from "@/components/MediaImage";
 import Link from "next/link";
 import { Dice } from "@/components/Dice";
 import { EventBanner } from "@/components/EventBanner";
@@ -73,19 +73,7 @@ export default async function HomePage() {
                   return (
                     <li key={review.id}>
                       <article className="review-card">
-                        {image &&
-                        image !== null &&
-                        typeof image === "object" &&
-                        image.url &&
-                        image.width &&
-                        image.height ? (
-                          <Image
-                            src={image.url}
-                            alt={image.alt}
-                            width={image.width}
-                            height={image.height}
-                          />
-                        ) : null}
+                        <MediaImage media={review.mainImage} />
                         <div className="review-card_header">
                           <h3>
                             <Link href={`/anmeldelser/${review.slug}`}>
@@ -129,19 +117,7 @@ export default async function HomePage() {
                   return (
                     <li key={article.id}>
                       <article className="article-card">
-                        {image &&
-                        image !== null &&
-                        typeof image === "object" &&
-                        image.url &&
-                        image.width &&
-                        image.height ? (
-                          <Image
-                            src={image.url}
-                            alt={image.alt}
-                            width={image.width}
-                            height={image.height}
-                          />
-                        ) : null}
+                        <MediaImage media={article.mainImage} />
                         <div className="article-card_content">
                           <h3>
                             <Link href={`/artikler/${article.slug}`}>

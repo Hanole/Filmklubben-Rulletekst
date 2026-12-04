@@ -22,7 +22,7 @@ export async function registerForEvent(
     !email ||
     !Number.isInteger(age) ||
     age < 1 ||
-    age > 120 ||
+    age > 100 ||
     !Number.isInteger(eventId)
   ) {
     return { status: "error", message: "Fyll ut navn, e-post og alder" };
@@ -32,19 +32,25 @@ export async function registerForEvent(
     const payload = await getPayload({ config });
 
     const event = await payload.findByID({
-      collection: 'events',
+      collection: "events",
       id: eventId,
       depth: 0,
       overrideAccess: false,
     });
 
+    if (new Date(event.startsAt) < new Date()) {
+      return {
+        status: "error",
+        message: "Denne filmkvelden er allerede over.",
+      };
+    }
     const minAge = Number(event.ageLimit ?? 0);
 
     if (age < minAge) {
       return {
-        status: 'error',
-        message: `Aldersgrensen på denne filmen er ${minAge} år.`
-      }
+        status: "error",
+        message: `Aldersgrensen på denne filmen er ${minAge} år.`,
+      };
     }
 
     await payload.create({
@@ -58,7 +64,7 @@ export async function registerForEvent(
       const message = error.data?.errors?.[0]?.message;
       return {
         status: "error",
-        message: message ?? "Påmemldingen mislyktes, sjekk feltene",
+        message: message ?? "Påmeldingen mislyktes, sjekk feltene",
       };
     }
     return {

@@ -268,7 +268,7 @@ export interface Event {
   startsAt: string;
   location: string;
   /**
-   * Kort setning som visses under tittelen
+   * Kort setning som vises under tittelen
    */
   teaser?: string | null;
   ageLimit: '0' | '6' | '9' | '12' | '15' | '18';

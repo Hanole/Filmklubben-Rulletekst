@@ -59,7 +59,7 @@ export const Events: CollectionConfig = {
       type: "text",
       label: "Ingress",
       admin: {
-        description: "Kort setning som visses under tittelen",
+        description: "Kort setning som vises under tittelen",
       },
     },
     {
