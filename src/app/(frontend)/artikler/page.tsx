@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Pagination } from "@/components/Pagination";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 4;
 
 type Props = {
   searchParams: Promise<{ side?: string }>;
