@@ -436,6 +436,23 @@ img {
   margin-block-start: 0.75rem;
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+
+.pagination_status {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.button-link[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
 
 
 /* enestående anmeldelseside */
