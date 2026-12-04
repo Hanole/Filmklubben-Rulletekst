@@ -1,63 +1,116 @@
 import { getPayload } from "payload";
-import config from '@payload-config';
+import config from "@payload-config";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import Link from "next/link";
 
 type Props = {
-    params: Promise<{slug: string }>;
-}
+  params: Promise<{ slug: string }>;
+};
 
-export default async function ArticlePage({params}: Props) {
-    const { slug } = await params;
-    const payload = await getPayload({ config });
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const payload = await getPayload({ config });
 
-    const result = await payload.find({
-        collection: 'articles',
-        where: {
-            slug: {
-                equals: slug,
-            },
-        },
-        depth: 1,
-        limit: 1,
-        overrideAccess: false,
-    });
+  const result = await payload.find({
+    collection: "articles",
+    where: {
+      slug: {
+        equals: slug,
+      },
+    },
+    depth: 1,
+    limit: 1,
+    overrideAccess: false,
+  });
 
-    const article = result.docs[0];
+  const article = result.docs[0];
 
-    if (!article) {
-        notFound();
-    }
+  if (!article) {
+    notFound();
+  }
 
-    const image = article.mainImage;
+  const image = article.mainImage;
 
-    const authorRef = article.author;
-    const authorId = authorRef && typeof authorRef === 'object' ? authorRef.id : authorRef;
+  const authorRef = article.author;
+  const authorId =
+    authorRef && typeof authorRef === "object" ? authorRef.id : authorRef;
 
-    const author = authorId ? await payload.findByID({
-        collection: 'users',
+  const author = authorId
+    ? await payload.findByID({
+        collection: "users",
         id: authorId,
-        depth: 0,
-        select: { name: true },
+        depth: 1,
+        select: { name: true, profileImage: true },
         overrideAccess: true,
-    })
+      })
     : null;
 
-    return (
-        <main>
-            <article className="article-page">
-                <h1>{article.title}</h1>
-                {article.subtitle ? <p>{article.subtitle}</p> : null}
-                {author?.name ? <p>Av {author.name}</p> : null}
-                {image && image !== null && typeof image === 'object' && image.url && image.width && image.height ? (
-                    <Image src={image.url} alt={image.alt} width={image.width} height={image.height} />
-                ) : null}
+  const avatar =
+    author?.profileImage && typeof author.profileImage === "object"
+      ? author.profileImage
+      : null;
 
-                <section>
-                    <RichText data={article.content} />
-                </section>
-            </article>
-        </main>
-    )
+  const published = new Date(
+    article.publishedAt ?? article.createdAt,
+  ).toLocaleDateString("nb-NO", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  return (
+    <main>
+      <article className="article-page">
+        <Link className="back-link" href="/artikler">
+          Tilbake til artikler
+        </Link>
+
+        <header className="article-page_header">
+          <p className="eyebrow">Artikkel</p>
+          <h1>{article.title}</h1>
+          {article.subtitle ? (
+            <p className="article-page_subtitle">{article.subtitle}</p>
+          ) : null}
+        </header>
+
+        <div className="article-page_byline">
+          {avatar?.url ? (
+            <Image
+              className="article-page_avatar"
+              src={avatar.url}
+              alt={avatar.alt ?? ""}
+              width={40}
+              height={40}
+            />
+          ) : null}
+          <div>
+            {author?.name ? (
+              <p className="article-page_author">Av {author.name}</p>
+            ) : null}
+            <p className="article-page_date">Publisert {published}</p>
+          </div>
+        </div>
+        {image &&
+        image !== null &&
+        typeof image === "object" &&
+        image.url &&
+        image.width &&
+        image.height ? (
+          <Image
+            className="article-page_image"
+            src={image.url}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+          />
+        ) : null}
+
+        <section className="article-page_content">
+          <RichText data={article.content} />
+        </section>
+      </article>
+    </main>
+  );
 }

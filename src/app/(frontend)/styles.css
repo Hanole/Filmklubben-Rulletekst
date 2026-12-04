@@ -499,6 +499,64 @@ img {
   margin-top: 0.2rem;
 }
 
+/* enestående artikkelside */
+.article-page_header {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.article-page_header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.article-page_subtitle {
+  margin-block-end: 1.5rem;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.article-page_byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-page_author {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.article-page_date {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.article-page_avatar {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.article-page_image {
+  inline-size: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.article-page_content p + p {
+  margin-block-start: 1em;
+}
+
+.article-page_content h2 {
+  margin-block: 2rem 0.75rem;
+  font-size: 1.75rem;
+}
+
 @media (max-width: 800px) {
   .review-page_layout {
     grid-template-columns: 1fr;

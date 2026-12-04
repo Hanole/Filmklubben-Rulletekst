@@ -190,6 +190,7 @@ export interface Article {
    * bruk små bokstaver og bindestrek, for eksempel: dune-part-2-er-sinnsykt-bra
    */
   slug: string;
+  publishedAt?: string | null;
   content: {
     root: {
       type: string;
@@ -451,6 +452,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   mainImage?: T;
   author?: T;
   slug?: T;
+  publishedAt?: T;
   content?: T;
   updatedAt?: T;
   createdAt?: T;

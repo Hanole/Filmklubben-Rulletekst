@@ -10,7 +10,7 @@ export default async function ArticlesPage() {
     collection: "articles",
     depth: 1,
     limit: 50,
-    sort: "-createdAt",
+    sort: "-publishedAt",
     overrideAccess: false,
   });
 
