@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MediaImage } from "./MediaImage";
 import Link from "next/link";
 import type { Event as EventDoc } from "@/payload-types";
 
@@ -13,22 +13,9 @@ const dateFormat = new Intl.DateTimeFormat("nb-NO", {
 });
 
 export function EventBanner({ event }: Props) {
-  const image = event.mainImage;
-
   return (
     <section className="featured-event">
-      {image &&
-      typeof image === "object" &&
-      image.url &&
-      image.width &&
-      image.height ? (
-        <Image
-          src={image.url}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-        />
-      ) : null}
+      <MediaImage media={event.mainImage} />
       <div className="featured-event_content">
         <p className="eyebrow">Neste filmkveld</p>
         <h2>{event.title}</h2>

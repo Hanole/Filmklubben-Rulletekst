@@ -1,7 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import { MediaImage } from "@/components/MediaImage";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { RegistrationForm } from "./RegistrationForm";
 import Link from "next/link";
@@ -32,7 +32,6 @@ export default async function EventPage({ params }: Props) {
     notFound();
   }
 
-  const image = event.mainImage;
   const start = new Date(event.startsAt);
   const dateText = new Intl.DateTimeFormat("nb-NO", {
     dateStyle: "long",
@@ -58,20 +57,7 @@ export default async function EventPage({ params }: Props) {
           ) : null}
         </header>
 
-        {image &&
-        image !== null &&
-        typeof image === "object" &&
-        image.url &&
-        image.width &&
-        image.height ? (
-          <Image
-            className="event-page_image"
-            src={image.url}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-          />
-        ) : null}
+        <MediaImage className="event-page_image" media={event.mainImage} />
 
         <div className="event-page_layout">
           <div>

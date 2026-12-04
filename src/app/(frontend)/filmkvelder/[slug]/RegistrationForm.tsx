@@ -32,7 +32,7 @@ export function RegistrationForm({ eventId }: { eventId: number }) {
       </button>
 
       <p
-        className={`registration-form_message registrataion-form_message--${state.status}`}
+        className={`registration-form_message registration-form_message--${state.status}`}
         role="status"
       >
         {state.message}

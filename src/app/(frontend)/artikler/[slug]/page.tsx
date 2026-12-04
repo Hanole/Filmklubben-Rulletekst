@@ -1,9 +1,9 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
+import { MediaImage } from "@/components/MediaImage";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -31,8 +31,6 @@ export default async function ArticlePage({ params }: Props) {
     notFound();
   }
 
-  const image = article.mainImage;
-
   const authorRef = article.author;
   const authorId =
     authorRef && typeof authorRef === "object" ? authorRef.id : authorRef;
@@ -46,11 +44,6 @@ export default async function ArticlePage({ params }: Props) {
         overrideAccess: true,
       })
     : null;
-
-  const avatar =
-    author?.profileImage && typeof author.profileImage === "object"
-      ? author.profileImage
-      : null;
 
   const published = new Date(
     article.publishedAt ?? article.createdAt,
@@ -81,15 +74,12 @@ export default async function ArticlePage({ params }: Props) {
         </header>
 
         <div className="article-page_byline">
-          {avatar?.url ? (
-            <Image
-              className="article-page_avatar"
-              src={avatar.url}
-              alt={avatar.alt ?? ""}
-              width={40}
-              height={40}
-            />
-          ) : null}
+          <MediaImage
+            className="article-page_avatar"
+            media={author?.profileImage}
+            width={40}
+            height={40}
+          />
           <div>
             {author?.name ? (
               <p className="article-page_author">Av {author.name}</p>
@@ -97,20 +87,7 @@ export default async function ArticlePage({ params }: Props) {
             <p className="article-page_date">Publisert {published}</p>
           </div>
         </div>
-        {image &&
-        image !== null &&
-        typeof image === "object" &&
-        image.url &&
-        image.width &&
-        image.height ? (
-          <Image
-            className="article-page_image"
-            src={image.url}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-          />
-        ) : null}
+        <MediaImage className="article-page_image" media={article.mainImage} />
 
         <section className="article-page_content">
           <RichText data={article.content} />
