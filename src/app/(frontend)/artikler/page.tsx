@@ -16,6 +16,11 @@ export default async function ArticlesPage() {
 
   return (
     <main>
+      <nav className="page-links">
+        <Link className="back-link" href="/">
+          Tilbake til forsiden
+        </Link>
+      </nav>
       <h1>Artikler</h1>
 
       {result.docs.length > 0 ? (
