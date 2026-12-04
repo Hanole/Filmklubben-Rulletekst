@@ -63,9 +63,14 @@ export default async function ReviewPage({ params }: Props) {
   return (
     <main>
       <article className="review-page">
-        <Link className="back-link" href="/anmeldelser">
-          Tilbake til anmeldelser
-        </Link>
+        <nav className="page-links">
+          <Link className="back-link" href="/">
+            Tilbake til forsiden
+          </Link>
+          <Link className="back-link" href="/anmeldelser">
+            Se flere anmeldelser
+          </Link>
+        </nav>
 
         <header className="review-page_header">
           <p className="eyebrow">Anmeldelse</p>

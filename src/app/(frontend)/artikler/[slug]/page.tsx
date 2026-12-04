@@ -63,9 +63,14 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <main>
       <article className="article-page">
-        <Link className="back-link" href="/artikler">
-          Tilbake til artikler
-        </Link>
+        <nav className="page-links">
+          <Link className="back-link" href="/">
+            Tilbake til forsiden
+          </Link>
+          <Link className="back-link" href="/artikler">
+            Se flere artikler
+          </Link>
+        </nav>
 
         <header className="article-page_header">
           <p className="eyebrow">Artikkel</p>

@@ -52,11 +52,22 @@ export default async function HomePage() {
         <p>Ingen filmkvelder for tiden...</p>
       )}
 
+
+
       {home.layout?.map((block) => {
+
+        // Anmeldelser
         if (block.blockType === "selectedReviews") {
           return (
             <section className="content-section" key={block.id}>
-              <h2>{block.heading}</h2>
+              <div className="content-section_header">
+                <h2>
+                  <Link href="/anmeldelser">{block.heading}</Link>
+                </h2>
+                <Link className="content-section_more" href="/anmeldelser">
+                  Se flere anmeldelser
+                </Link>
+              </div>
               <ul className="review-list">
                 {block.reviews.map((review) => {
                   if (typeof review !== "object" || review === null) {
@@ -101,10 +112,19 @@ export default async function HomePage() {
           );
         }
 
+
+        // Artikler
         if (block.blockType === "selectedArticles") {
           return (
             <section className="content-section" key={block.id}>
-              <h2>{block.heading}</h2>
+              <div className="content-section_header">
+                <h2>
+                  <Link href="/artikler">{block.heading}</Link>
+                </h2>
+                <Link className="content-section_more" href="/artikler">
+                  Se flere artikler
+                </Link>
+              </div>
               <ul className="article-list">
                 {block.articles.map((article) => {
                   if (typeof article !== "object" || article === null) {
